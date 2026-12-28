@@ -61,6 +61,46 @@ function flowPathHTML(){
   }).join('<span class="link" aria-hidden="true"></span>');
 }
 
+
+function flowDiagramHTML(){
+  const W=100, H=560, levels=5;
+  const start=Math.max(0, Math.min(flowStep-2, FLOW.length-levels));
+  const shown=FLOW.slice(start,start+levels);
+  const yOf=i=> 56 + i*118;
+  const xOf=(step,optIdx)=>{
+    const n=step.opts.length;
+    return n===1?50: 12 + (76/(n-1))*optIdx;
+  };
+  let lines='', nodes='';
+  shown.forEach((step,li)=>{
+    const gi=start+li, y=yOf(li);
+    const selIdx=step.opts.findIndex(o=>o[0]===step.get());
+    // 이전 단계 선택 노드에서 이 단계 선택지들로 선
+    if(li>0){
+      const prev=shown[li-1], pSel=prev.opts.findIndex(o=>o[0]===prev.get());
+      const px=xOf(prev,Math.max(pSel,0)), py=yOf(li-1);
+      step.opts.forEach((o,oi)=>{
+        const x=xOf(step,oi);
+        const active = flowDone.has(step.id) && oi===selIdx;
+        lines+=`<path d="M ${px} ${py} C ${px} ${py+59}, ${x} ${y-59}, ${x} ${y}" fill="none" stroke="${active?'#132656':'#dde2ec'}" stroke-width="${active?0.9:0.45}"/>`;
+      });
+    }
+    nodes+=`<div class="dg-level" style="top:${y-11}px">${step.label}</div>`;
+    step.opts.forEach((o,oi)=>{
+      const x=xOf(step,oi);
+      const isSel=flowDone.has(step.id)&&oi===selIdx;
+      const isNow=gi===flowStep;
+      nodes+=`<button class="dg-node ${isSel?'sel':''} ${isNow?'now':''}" data-dg-step="${gi}" data-dg-val="${o[0]}" style="left:${x}%;top:${y}px" ${gi>flowStep?'disabled':''}>
+        <span class="dg-dot"></span><span class="dg-label">${o[1]}</span>
+      </button>`;
+    });
+  });
+  return `<div class="diagram">
+    <svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
+    ${nodes}
+  </div>`;
+}
+
 function renderFlow(){
   const s = FLOW[flowStep];
   $('#flowPath').innerHTML = flowPathHTML();
@@ -70,20 +110,16 @@ function renderFlow(){
   $('#flowQ').innerHTML = `
     <div class="flow-now">지금 단계 · ${s.label} &nbsp;${flowStep+1} / ${FLOW.length}</div>
     <h2 class="flow-title">${s.q}</h2>
-    <p class="flow-sub">${s.sub}</p>
-    <div class="flow-opts">
-      ${s.opts.map(([v,t,d],i)=>`
-        <button class="flow-opt" data-v="${v}" aria-pressed="${flowDone.has(s.id) && s.get()===v}">
-          <span class="flow-opt-t">${t}</span>${d?`<span class="flow-opt-d">${d}</span>`:''}
-          ${['jlpt','toefl','sat','ib','grades','activity','math'].includes(s.id)?`<span class="level">${s.opts.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span>`:''}
-        </button>`).join('')}
-    </div>
+    <p class="flow-sub">${s.sub} 그림에서 골라 주세요.</p>
+    ${flowDiagramHTML()}
     <div class="flow-nav">
       <button class="flow-back" ${flowStep===0?'disabled':''}>← 이전</button>
-      <span class="flow-hint">고르면 다음으로 이어집니다</span>
+      <span class="flow-hint">굵은 선이 내 경로입니다</span>
     </div>`;
-  document.querySelectorAll('.flow-opt').forEach(btn=>btn.addEventListener('click',()=>{
-    s.set(btn.dataset.v);
+  document.querySelectorAll('.dg-node:not([disabled])').forEach(btn=>btn.addEventListener('click',()=>{
+    const stepIdx=Number(btn.dataset.dgStep);
+    if(stepIdx!==flowStep){ flowStep=stepIdx; renderFlow(); return; }
+    s.set(btn.dataset.dgVal);
     flowDone.add(s.id);
     render();
     if (flowStep < FLOW.length-1){

@@ -175,6 +175,20 @@ details.prog[open] summary::after{content:'접기'}
 .level i.on{background:var(--navy)}
 .flow-opt[aria-pressed="true"] .level i{background:#46598c}
 .flow-opt[aria-pressed="true"] .level i.on{background:#fff}
+
+.diagram{position:relative;height:560px;margin:6px 0 2px;background:linear-gradient(#fbfbfc,#fff);border-radius:18px}
+.diagram svg{position:absolute;inset:0;width:100%;height:100%}
+.dg-level{position:absolute;left:10px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.dg-node{appearance:none;background:none;border:0;font:inherit;cursor:pointer;position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:104px;padding:4px 0}
+.dg-node:disabled{cursor:default;opacity:.45}
+.dg-dot{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #c6cede;transition:all .2s;flex:none}
+.dg-node.now .dg-dot{border-color:var(--navy);width:22px;height:22px;box-shadow:0 0 0 6px #eef2fb}
+.dg-node.sel .dg-dot{background:var(--navy);border-color:var(--navy)}
+.dg-node:hover:not(:disabled) .dg-dot{border-color:var(--navy);transform:scale(1.15)}
+.dg-label{font-size:12px;font-weight:700;letter-spacing:-.02em;color:#4a5160;line-height:1.25;text-align:center;word-break:keep-all}
+.dg-node.now .dg-label{color:var(--navy);font-size:13px}
+.dg-node.sel .dg-label{color:var(--navy)}
+@media(max-width:640px){.dg-node{width:76px}.dg-label{font-size:11px}.diagram{height:560px}}
 </style>
 </head>
 <body>
