@@ -161,6 +161,20 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 .flow-head-t{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:0}
 .flow-head-s{color:var(--muted);font-size:13.5px;font-weight:600}
 .flow-now{display:inline-flex;align-items:center;gap:8px;background:#eef2fb;color:var(--navy);font-size:13px;font-weight:800;border-radius:999px;padding:6px 13px;letter-spacing:-.01em}
+
+.fold-btn{appearance:none;font:inherit;font-weight:800;font-size:13px;background:#eef2fb;color:var(--navy);border:0;border-radius:999px;padding:7px 14px;cursor:pointer;margin-left:auto}
+.step-head .fold-btn{margin-left:auto}
+.step-head .step-sub{margin-left:0}
+details.prog summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details.prog summary::-webkit-details-marker{display:none}
+details.prog summary::after{content:'펼치기';margin-left:auto;font-size:12px;font-weight:800;color:var(--navy);background:#eef2fb;border-radius:999px;padding:4px 10px}
+details.prog[open] summary::after{content:'접기'}
+.src-btn{display:inline-block;background:var(--navy);color:#fff!important;text-decoration:none;font-weight:800;font-size:13px;border-radius:999px;padding:8px 15px;margin-top:12px}
+.level{display:flex;gap:3px;margin-top:6px}
+.level i{width:22px;height:5px;border-radius:3px;background:#e3e6ec}
+.level i.on{background:var(--navy)}
+.flow-opt[aria-pressed="true"] .level i{background:#46598c}
+.flow-opt[aria-pressed="true"] .level i.on{background:#fff}
 </style>
 </head>
 <body>
@@ -170,12 +184,12 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
   <div class="shapes" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i></div>
   <div class="kicker">EJU GUIDE <span class="dot">●</span> 일본 대학 입시 경로 진단</div>
   <h1>일본 대학 입시,<br><span class="thin">내 경로 찾기</span></h1>
-  <p class="lede">질문을 따라 고르기만 하면 <b>EJU · SAT · AO · 영어 프로그램</b> 중 내게 맞는 경로와, 지원할 수 있는 대학·학과·필요 점수가 나옵니다.</p>
+  <p class="lede">고르면 이어집니다. <b>EJU · SAT · AO</b> 중 내 경로와 지원 가능 대학이 나옵니다.</p>
   <div class="meta">
     <span>기준 <b>2027年度 공식 요강</b></span>
     <span>확인일 <b>2026-12-28</b></span>
     <span>수록 <b>도쿄권 16개 대학</b></span>
-    <span>2028年度 요강은 대부분 미공표 — 공개 시 재확인 필요</span>
+    <span>2028年度 요강 공개 시 재확인</span>
   </div>
 </header>
 
@@ -190,8 +204,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 <section class="frame step" id="strategy">
   <div class="step-head"><span class="step-no">00</span><span class="step-title">전략 진단 결과</span><span class="step-sub">SAT · AO · EJU · 영어 프로그램</span></div>
   <div class="step-body">
-    <p class="note" style="margin-top:0">실력과 조건을 고르면, 여덟 가지 경로 중 무엇이 맞는지 순서대로 제안합니다. 먼저 아래 <b>01 자격</b>에서 학력을 고른 뒤 진단을 보세요. 자격에 따라 순위가 바뀝니다.</p>
-    <div id="diagQuestions"></div>
+    <div id="diagQuestions" hidden></div>
     <div id="strategyResult" style="margin-top:8px"></div>
   </div>
 </section>

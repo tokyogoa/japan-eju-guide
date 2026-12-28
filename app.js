@@ -115,21 +115,20 @@ function render(){
         <span class="badge ${u.status}">${STATUS_LABEL[u.status]}</span>
       </div>
       <div class="uni-meta">${u.examName} · 출원 ${u.apply} · 선발 ${u.selection}</div>
-      <div class="elig-note"><b>자격 근거</b> — ${u.eligNote[state.who]}</div>
+      <details class="prog"><summary><span class="fac">자격 근거</span></summary><div class="elig-note">${u.eligNote[state.who]}</div></details>
       ${progs.map(p=>{
         const vs = verdictFor(p);
-        return `<div class="prog">
-          <div class="fac">${p.faculty}</div>
+        return `<details class="prog">
+          <summary><span class="fac">${p.faculty}</span>${vs.map(v=>`<span class="verdict ${v.cls}">${v.txt}</span>`).join('')}</summary>
           <div class="rows">
             <div class="row"><span class="k">EJU 과목</span><span>${p.eju}</span></div>
             <div class="row"><span class="k">EJU 기준</span><span>${p.ejuMinText}</span></div>
             <div class="row"><span class="k">영어</span><span>${p.eng}</span></div>
             ${p.note?`<div class="row"><span class="k">주의</span><span>${p.note}</span></div>`:''}
-            ${vs.map(v=>`<div class="row"><span class="k">내 점수</span><span class="verdict ${v.cls}">${v.txt}</span></div>`).join('')}
           </div>
-        </div>`;
+        </details>`;
       }).join('')}
-      <div class="src">근거: <a href="${u.source}" target="_blank" rel="noopener">${u.sourceLabel}</a> · EJU·영어 유효: ${u.validity}</div>
+      <div class="src">EJU·영어 유효: ${u.validity}<br><a class="src-btn" href="${u.source}" target="_blank" rel="noopener">공식 요강 열기 ↗</a></div>
     </article>`;
   }).join('') || '<div class="uni">이 계열에 해당하는 학과군이 없습니다.</div>';
 
@@ -184,6 +183,16 @@ function buildSources(){
 buildScores();
 if (typeof buildDiag === 'function') buildDiag();
 if (typeof renderFlow === 'function') renderFlow();
+// 긴 섹션은 접어 둡니다 — 그림 흐름과 결과 먼저
+['step1','step2','step3','step4','eju-basics','timeline','checklist','about'].forEach(id=>{
+  const sec=document.getElementById(id); if(!sec) return;
+  const head=sec.querySelector('.step-head'), body=sec.querySelector('.step-body');
+  if(!head||!body) return;
+  body.hidden=true;
+  const btn=document.createElement('button'); btn.className='fold-btn'; btn.textContent='펼치기';
+  btn.addEventListener('click',()=>{ body.hidden=!body.hidden; btn.textContent=body.hidden?'펼치기':'접기'; });
+  head.appendChild(btn);
+});
 bindChoices('#whoChoices','who','who');
 bindChoices('#whenChips','when','when');
 bindChoices('#fieldChips','field','field');

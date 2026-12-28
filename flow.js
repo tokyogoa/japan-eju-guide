@@ -72,9 +72,10 @@ function renderFlow(){
     <h2 class="flow-title">${s.q}</h2>
     <p class="flow-sub">${s.sub}</p>
     <div class="flow-opts">
-      ${s.opts.map(([v,t,d])=>`
+      ${s.opts.map(([v,t,d],i)=>`
         <button class="flow-opt" data-v="${v}" aria-pressed="${flowDone.has(s.id) && s.get()===v}">
           <span class="flow-opt-t">${t}</span>${d?`<span class="flow-opt-d">${d}</span>`:''}
+          ${['jlpt','toefl','sat','ib','grades','activity','math'].includes(s.id)?`<span class="level">${s.opts.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span>`:''}
         </button>`).join('')}
     </div>
     <div class="flow-nav">
@@ -98,7 +99,7 @@ function renderFlow(){
           <p>${top.next}</p>
           <div class="flow-actions">
             <a class="primary-btn" href="#strategy">전략 전체 보기</a>
-            <a class="ghost-btn" href="#results">지원 가능 대학 보기</a>
+            <a class="ghost-btn" href="#result">지원 가능 대학 보기</a>
           </div>
         </div>`;
       $('#flowDone').scrollIntoView({behavior:'smooth', block:'center'});

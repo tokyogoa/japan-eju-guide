@@ -177,7 +177,7 @@ function renderStrategy(){
     <div class="strat-top">
       <div class="kicker">STRATEGY</div>
       <div class="big-count" style="font-size:clamp(28px,7vw,44px)">1순위는 <b>${top.name}</b></div>
-      <p class="note">적합도는 입력한 실력·조건과 경로 요건의 맞음 정도입니다. <b>합격 확률이 아닙니다.</b> 최저점이 없는 전형은 점수가 심사에 반영됩니다.</p>
+      <p class="note">적합도는 <b>합격 확률이 아닙니다.</b></p>
     </div>
     ${routes.map((r,i)=>`
       <article class="uni">
@@ -187,10 +187,10 @@ function renderStrategy(){
         </div>
         <div class="fitbar"><i style="width:${r.score}%"></i></div>
         <div class="rows" style="margin-top:12px">
-          ${r.why.map(w=>`<div class="row"><span class="k">이유</span><span>${w}</span></div>`).join('')}
-          ${r.need.map(n=>`<div class="row"><span class="k">필요</span><span>${n}</span></div>`).join('')}
+          ${r.why.slice(0,2).map(w=>`<div class="row"><span class="k">이유</span><span>${w}</span></div>`).join('')}
+          ${r.need.slice(0,1).map(n=>`<div class="row"><span class="k">필요</span><span>${n}</span></div>`).join('')}
           <div class="row"><span class="k">다음</span><span><b>${r.next}</b></span></div>
         </div>
-        <div class="src">근거: <a href="${r.url}" target="_blank" rel="noopener">${r.urlLabel}</a></div>
+        <a class="src-btn" href="${r.url}" target="_blank" rel="noopener">공식 자료 열기 ↗</a>
       </article>`).join('')}`;
 }
