@@ -68,7 +68,7 @@ function renderFlow(){
     flowStep = Number(n.dataset.flowNode); renderFlow();
   }));
   $('#flowQ').innerHTML = `
-    <div class="flow-count">${flowStep+1} <span>/ ${FLOW.length}</span></div>
+    <div class="flow-now">지금 단계 · ${s.label} &nbsp;${flowStep+1} / ${FLOW.length}</div>
     <h2 class="flow-title">${s.q}</h2>
     <p class="flow-sub">${s.sub}</p>
     <div class="flow-opts">
