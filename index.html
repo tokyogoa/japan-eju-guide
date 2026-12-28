@@ -228,6 +228,16 @@ h1 .thin{color:#e56b4a;font-weight:700}
 .sticky-bar{background:rgba(255,250,243,.94);border-top:2px dotted #f0cfae}
 .sticky-bar .primary{background:#ff7a59;border-color:#ff7a59}
 details.prog summary::after{background:#ffe9d6;color:#c2542f}
+
+/* 마인드맵 글자 또렷하게 */
+.diagram{height:640px}
+.dg-node{width:92px;z-index:2}
+.dg-label{background:rgba(255,253,249,.94);border:1px solid #f3ddc4;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:800;color:#5a4632;box-shadow:0 1px 4px rgba(190,120,60,.12);white-space:nowrap}
+.dg-node.now .dg-label{background:#ff7a59;border-color:#ff7a59;color:#fff;font-size:13px}
+.dg-node.sel .dg-label{background:#ffe9d6;border-color:#ffb25e;color:#a34a24}
+.dg-node.alt .dg-label{margin-top:14px}
+.dg-level{background:#fff3e2;border-radius:999px;padding:3px 9px;color:#a34a24;z-index:2}
+@media(max-width:640px){.dg-node{width:74px}.dg-label{font-size:11.5px;padding:2px 7px}}
 </style>
 </head>
 <body>

@@ -62,11 +62,14 @@ function flowPathHTML(){
 }
 
 
+
+const SHORT={'한국 고교':'한국 고교','일본 내 외국학교':'외국학교','일본 일반고':'일본 일반고','4월 입학':'4월','9월 입학':'9월','상관없음':'상관없음','일본어 수업':'일본어','영어 수업':'영어','둘 다 가능':'둘 다','아직 미정':'미정','법 · 정치':'법·정치','상 · 경영 · 경제':'상·경영','국제 · 외국어':'국제','인문 · 문화 · 사회':'인문','이공 · 자연':'이공','없음 · N4 이하':'N4 이하','없음 · 모름':'없음','준비 중':'준비 중','이수 중':'이수 중','감수 가능':'가능','조건부':'조건부','바로 대학':'바로 대학','갈 수 있음':'갈 수 있음','국외에서만 가능':'국외만'};
+
 function flowDiagramHTML(){
-  const W=100, H=560, levels=5;
+  const W=100, H=640, levels=5;
   const start=Math.max(0, Math.min(flowStep-2, FLOW.length-levels));
   const shown=FLOW.slice(start,start+levels);
-  const yOf=i=> 56 + i*118;
+  const yOf=i=> 62 + i*132;
   const xOf=(step,optIdx)=>{
     const n=step.opts.length;
     return n===1?50: 12 + (76/(n-1))*optIdx;
@@ -82,7 +85,7 @@ function flowDiagramHTML(){
       step.opts.forEach((o,oi)=>{
         const x=xOf(step,oi);
         const active = flowDone.has(step.id) && oi===selIdx;
-        lines+=`<path d="M ${px} ${py} C ${px} ${py+59}, ${x} ${y-59}, ${x} ${y}" fill="none" stroke="${active?'#ff7a59':'#f3d3ae'}" stroke-width="${active?0.9:0.45}"/>`;
+        lines+=`<path d="M ${px} ${py} C ${px} ${py+66}, ${x} ${y-66}, ${x} ${y}" fill="none" stroke="${active?'#ff7a59':'#f3d3ae'}" stroke-width="${active?0.9:0.45}"/>`;
       });
     }
     nodes+=`<div class="dg-level" style="top:${y-11}px">${step.label}</div>`;
@@ -90,8 +93,8 @@ function flowDiagramHTML(){
       const x=xOf(step,oi);
       const isSel=flowDone.has(step.id)&&oi===selIdx;
       const isNow=gi===flowStep;
-      nodes+=`<button class="dg-node ${isSel?'sel':''} ${isNow?'now':''}" data-dg-step="${gi}" data-dg-val="${o[0]}" style="left:${x}%;top:${y}px" ${gi>flowStep?'disabled':''}>
-        <span class="dg-dot"></span><span class="dg-label">${o[1]}</span>
+      nodes+=`<button class="dg-node ${isSel?'sel':''} ${isNow?'now':''} ${oi%2?'alt':''}" data-dg-step="${gi}" data-dg-val="${o[0]}" style="left:${x}%;top:${y}px" ${gi>flowStep?'disabled':''}>
+        <span class="dg-dot"></span><span class="dg-label">${SHORT[o[1]]||o[1]}</span>
       </button>`;
     });
   });
