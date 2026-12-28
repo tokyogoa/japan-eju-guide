@@ -218,7 +218,7 @@ function render(){
   const unis = UNIS.map(u => ({...u, status: u.elig[state.who]}))
     .filter(u => routeFilter==='all' || u.status==='ok');
   const counts = {ok:0, review:0, no:0};
-  unis.forEach(u => counts[u.status]++);
+  UNIS.forEach(u => counts[u.elig[state.who]]++);
   $('#bigCount').innerHTML = `<b>${counts.ok}</b>곳 <span style="font-size:16px;color:var(--muted)">개별심사 ${counts.review}곳 · 불가 ${counts.no}곳</span>`;
   const order = {ok:0, review:1, no:2};
   $('#uniList').innerHTML = unis
