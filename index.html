@@ -98,6 +98,7 @@ footer{margin-top:64px;font-size:13px;color:var(--muted)}
 
 <details>
   <summary>기준과 출처</summary>
+  <p>「대학에 먼저 물어봐야 함」은 지원 자격이 요강만으로 확정되지 않아, 출원 전에 대학에 개별 심사 신청이나 문의가 필요한 경우입니다.</p>
   <p>적합도는 입력한 강점과 경로 요건의 맞음 정도입니다. 합격 확률이 아닙니다. 최저점이 없는 전형은 점수가 심사에 반영됩니다.</p>
   <p>2028年度 요강은 대부분 미공표입니다. 아래 기준은 최신 공표본인 2027年度 요강이며, 요강 공개 시 재확인이 필요합니다. 조치·호세이 학과별 기준표처럼 공식 파일이 이미지라 확정 못 한 수치는 넣지 않았습니다.</p>
   <ul>
@@ -131,7 +132,7 @@ const STRENGTHS = [
   ['math','수학 강함 (EJU 수학 140 이상)', ()=>{diag.math='high'}, ()=>{diag.math='mid'}],
 ];
 const on = new Set();
-const STATUS_LABEL = { ok:'지원 가능', review:'개별심사·문의', no:'지원 불가' };
+const STATUS_LABEL = { ok:'지원 가능', review:'대학에 먼저 물어봐야 함', no:'지원 불가' };
 
 
 // 전형별 대표 대학 — 공식 링크
@@ -219,7 +220,7 @@ function render(){
     .filter(u => routeFilter==='all' || u.status==='ok');
   const counts = {ok:0, review:0, no:0};
   UNIS.forEach(u => counts[u.elig[state.who]]++);
-  $('#bigCount').innerHTML = `<b>${counts.ok}</b>곳 <span style="font-size:16px;color:var(--muted)">개별심사 ${counts.review}곳 · 불가 ${counts.no}곳</span>`;
+  $('#bigCount').innerHTML = `<b>${counts.ok}</b>곳 <span style="font-size:16px;color:var(--muted)">먼저 물어봐야 하는 곳 ${counts.review}곳 · 불가 ${counts.no}곳</span>`;
   const order = {ok:0, review:1, no:2};
   $('#uniList').innerHTML = unis
     .sort((a,b) => order[a.status]-order[b.status] || a.nameKo.localeCompare(b.nameKo,'ko'))
