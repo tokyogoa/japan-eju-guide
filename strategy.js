@@ -33,6 +33,7 @@ function buildDiag(){
       btn.setAttribute('aria-pressed','true');
       diag[box.dataset.diag] = btn.dataset.v;
       renderStrategy();
+      if (typeof renderFlow==='function') renderFlow();
     }));
   });
 }

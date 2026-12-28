@@ -183,6 +183,7 @@ function buildSources(){
 
 buildScores();
 if (typeof buildDiag === 'function') buildDiag();
+if (typeof renderFlow === 'function') renderFlow();
 bindChoices('#whoChoices','who','who');
 bindChoices('#whenChips','when','when');
 bindChoices('#fieldChips','field','field');

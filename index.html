@@ -120,6 +120,41 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 .fitbar{height:8px;background:#eee;margin-top:12px}
 .fitbar{border-radius:999px;overflow:hidden}.fitbar i{display:block;height:100%;background:var(--navy);border-radius:999px}
 .strat-top{padding:18px 0 4px}
+
+/* 마인드맵 흐름 */
+.flow{padding:26px 28px 24px}
+.flow-path{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
+.flow-path::-webkit-scrollbar{display:none}
+.node{appearance:none;background:none;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:52px;padding:0 2px;color:var(--muted)}
+.node .dot{width:11px;height:11px;border-radius:50%;background:#d7dbe3;transition:all .25s}
+.node.done .dot{background:var(--navy)}
+.node.now .dot{background:#fff;border:3px solid var(--navy);width:15px;height:15px;margin:-2px 0}
+.node-label{font-size:11px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.node.now .node-label{color:var(--navy)}
+.node-val{font-size:10.5px;font-weight:600;color:var(--navy);white-space:nowrap;min-height:13px}
+.link{flex:1 0 14px;height:2px;background:#e3e6ec;margin-top:5px;border-radius:2px}
+.flow-count{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.1em}
+.flow-count span{color:var(--muted);font-weight:600}
+.flow-title{font-size:clamp(26px,6vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:8px 0 6px}
+.flow-sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+.flow-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.flow-opt{appearance:none;font:inherit;text-align:left;cursor:pointer;background:#fbfbfc;border:1px solid var(--hair);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:3px;transition:all .18s}
+.flow-opt:hover{border-color:#c9d2e8;background:#f4f7fd;transform:translateY(-1px)}
+.flow-opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.flow-opt-t{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.flow-opt-d{font-size:12.5px;color:var(--muted);font-weight:600}
+.flow-opt[aria-pressed="true"] .flow-opt-d{color:#c7d2ee}
+.flow-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.flow-back{appearance:none;font:inherit;font-weight:700;background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 0}
+.flow-back:disabled{opacity:.3;cursor:default}
+.flow-hint{font-size:12.5px;color:var(--muted)}
+.flow-result{margin-top:22px;background:#eef2fb;border-radius:18px;padding:22px 24px}
+.flow-result-t{font-size:clamp(22px,5vw,30px);font-weight:800;letter-spacing:-.03em;margin:6px 0}
+.flow-result p{margin:0 0 16px;color:#3c4454}
+.flow-actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary-btn{background:var(--navy);color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px}
+.ghost-btn{background:#fff;color:var(--navy);text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px;border:1px solid #d5ddf0}
+@media(max-width:640px){.flow{padding:20px 18px}.flow-opts{grid-template-columns:1fr 1fr}.node{min-width:46px}}
 </style>
 </head>
 <body>
@@ -137,6 +172,13 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
     <span>2028年度 요강은 대부분 미공표 — 공개 시 재확인 필요</span>
   </div>
 </header>
+
+
+<section class="frame flow" id="flow">
+  <div class="flow-path" id="flowPath" aria-label="선택 경로"></div>
+  <div id="flowQ"></div>
+  <div id="flowDone"></div>
+</section>
 
 <section class="frame step" id="strategy">
   <div class="step-head"><span class="step-no">00</span><span class="step-title">전략 진단</span><span class="step-sub">SAT · AO · EJU · 영어 프로그램</span></div>
@@ -258,6 +300,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 
 <script src="data.js"></script>
 <script src="strategy.js"></script>
+<script src="flow.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
