@@ -183,6 +183,7 @@ function buildSources(){
 buildScores();
 if (typeof buildDiag === 'function') buildDiag();
 if (typeof renderFlow === 'function') renderFlow();
+if (typeof renderStrengths === 'function') renderStrengths();
 // 긴 섹션은 접어 둡니다 — 그림 흐름과 결과 먼저
 ['step1','step2','step3','step4','eju-basics','timeline','checklist','about'].forEach(id=>{
   const sec=document.getElementById(id); if(!sec) return;

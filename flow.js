@@ -146,3 +146,41 @@ function renderFlow(){
   const back = document.querySelector('.flow-back');
   if (back) back.addEventListener('click',()=>{ if(flowStep>0){ flowStep--; renderFlow(); } });
 }
+
+// 잘하는 것 멀티 선택 — 고르면 바로 결과
+const STRENGTHS=[
+  ['jp','일본어 잘해요',()=>{diag.jlpt='n2';},()=>{diag.jlpt='none';}],
+  ['eju','EJU 점수 좋아요',()=>{diag.jlpt='n1try'; state.scores.jp=320; state.scores.general=160;},()=>{diag.jlpt='none'; state.scores.jp=null; state.scores.general=null;}],
+  ['eng','TOEIC · TOEFL 강해요',()=>{diag.toefl='4.5';},()=>{diag.toefl='none';}],
+  ['sat','SAT · IB 있어요',()=>{diag.sat='1350';},()=>{diag.sat='none';}],
+  ['grades','내신 좋아요',()=>{diag.grades='high';},()=>{diag.grades='mid';}],
+  ['act','활동 · 에세이 강해요',()=>{diag.activity='high';},()=>{diag.activity='mid';}],
+  ['math','수학 강해요',()=>{diag.math='high';},()=>{diag.math='mid';}],
+  ['talk','면접 자신 있어요',()=>{diag.activity='high';},()=>{diag.activity='mid';}],
+];
+const strengthOn=new Set();
+function renderStrengths(){
+  const box=document.getElementById('strengthChips'); if(!box) return;
+  box.innerHTML=STRENGTHS.map(([id,label])=>`<button class="strength-chip" data-strength="${id}" aria-pressed="${strengthOn.has(id)}">${label}</button>`).join('');
+  box.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+    const item=STRENGTHS.find(x=>x[0]===btn.dataset.strength);
+    if(strengthOn.has(item[0])){ strengthOn.delete(item[0]); item[3](); }
+    else { strengthOn.add(item[0]); item[2](); }
+    render(); renderFlow(); renderStrengths();
+  }));
+  const out=document.getElementById('strengthResult');
+  if(!strengthOn.size){ out.innerHTML=''; return; }
+  const routes=strategyRoutes().slice(0,3);
+  out.innerHTML=`<div class="strength-top">
+    <span class="kicker">YOUR PATH</span>
+    <h3>1순위는 ${routes[0].name}</h3>
+    <div>${routes[0].next}</div>
+    <div class="strength-rank">
+      ${routes.map((r,i)=>`<a href="#strategy"><span class="n">${i+1}</span>${r.name}<span class="fit">적합도 ${r.score}</span></a>`).join('')}
+    </div>
+    <div class="flow-actions" style="margin-top:14px">
+      <a class="primary-btn" href="#strategy">전략 전체 보기</a>
+      <a class="ghost-btn" href="#result">지원 가능 대학</a>
+    </div>
+  </div>`;
+}

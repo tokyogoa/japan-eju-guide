@@ -257,6 +257,17 @@ header.frame{padding:20px 22px 16px}
 h1{font-size:clamp(30px,7vw,44px)}
 .lede{font-size:15px}
 .meta{margin-top:12px;padding-top:10px}
+
+.strength-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.strength-chip{appearance:none;font:inherit;cursor:pointer;background:#fffaf3;border:2px solid #f3ddc4;border-radius:999px;padding:13px 20px;font-size:16px;font-weight:800;color:#5a4632;transition:all .18s}
+.strength-chip:hover{border-color:#ffb25e;transform:translateY(-1px)}
+.strength-chip[aria-pressed="true"]{background:#ff7a59;border-color:#ff7a59;color:#fff;box-shadow:0 4px 14px rgba(255,122,89,.35)}
+.strength-top{margin-top:18px;background:linear-gradient(135deg,#ffe9d6,#ffe0d9);border-radius:20px;padding:20px 22px}
+.strength-top h3{margin:4px 0 8px;font-size:24px;letter-spacing:-.03em}
+.strength-rank{display:grid;gap:8px;margin-top:12px}
+.strength-rank a{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.75);border-radius:14px;padding:12px 16px;text-decoration:none;color:inherit;font-weight:800}
+.strength-rank .n{background:#ff7a59;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px;flex:none}
+.strength-rank .fit{margin-left:auto;color:#c2542f}
 </style>
 </head>
 <body>
@@ -275,6 +286,13 @@ h1{font-size:clamp(30px,7vw,44px)}
   </div>
 </header>
 
+
+
+<section class="frame flow" id="strengths">
+  <div class="flow-head"><span class="flow-head-no">START</span><h2 class="flow-head-t">내가 잘하는 것</h2><span class="flow-head-s">몇 개 골라 주세요. 바로 나옵니다</span></div>
+  <div class="strength-chips" id="strengthChips"></div>
+  <div id="strengthResult"></div>
+</section>
 
 <section class="frame flow" id="flow">
   <div class="flow-head"><span class="flow-head-no">START</span><h2 class="flow-head-t">내 경로 찾기</h2><span class="flow-head-s">하나씩 고르면 다음으로 이어집니다</span></div>
@@ -400,9 +418,9 @@ h1{font-size:clamp(30px,7vw,44px)}
   <a href="#result" class="primary">결과 보기</a>
 </nav>
 
-<script src="data.js?v=20261228d"></script>
-<script src="strategy.js?v=20261228d"></script>
-<script src="flow.js?v=20261228d"></script>
-<script src="app.js?v=20261228d"></script>
+<script src="data.js?v=20261228e"></script>
+<script src="strategy.js?v=20261228e"></script>
+<script src="flow.js?v=20261228e"></script>
+<script src="app.js?v=20261228e"></script>
 </body>
 </html>
