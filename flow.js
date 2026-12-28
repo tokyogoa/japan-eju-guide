@@ -66,10 +66,10 @@ function flowPathHTML(){
 const SHORT={'3.0 안팎':'3.0','3.5 안팎':'3.5','4.0 안팎':'4.0','4.5 이상':'4.5+','1200 안팎':'1200','1350 안팎':'1350','1480 이상':'1480+','IB 32 안팎':'IB 32','IB 36 안팎':'IB 36','IB 38 이상':'IB 38+','N1 응시':'N1 응시','N1 합격':'N1 합격','한국 고교':'한국 고교','일본 내 외국학교':'동경한국학교','일본 일반고':'일본 일반고','4월 입학':'4월','9월 입학':'9월','상관없음':'상관없음','일본어 수업':'일본어','영어 수업':'영어','둘 다 가능':'둘 다','아직 미정':'미정','법 · 정치':'법·정치','상 · 경영 · 경제':'상·경영','국제 · 외국어':'국제','인문 · 문화 · 사회':'인문','이공 · 자연':'이공','없음 · N4 이하':'N4 이하','없음 · 모름':'없음','준비 중':'준비 중','이수 중':'이수 중','감수 가능':'가능','조건부':'조건부','바로 대학':'바로 대학','갈 수 있음':'갈 수 있음','국외에서만 가능':'국외만'};
 
 function flowDiagramHTML(){
-  const W=100, H=640, levels=5;
-  const start=Math.max(0, Math.min(flowStep-2, FLOW.length-levels));
+  const W=100, H=460, levels=4;
+  const start=Math.max(0, Math.min(flowStep-1, FLOW.length-levels));
   const shown=FLOW.slice(start,start+levels);
-  const yOf=i=> 62 + i*132;
+  const yOf=i=> 52 + i*118;
   const xOf=(step,optIdx)=>{
     const n=step.opts.length;
     return n===1?50: 14 + (72/(n-1))*optIdx;
@@ -85,7 +85,7 @@ function flowDiagramHTML(){
       step.opts.forEach((o,oi)=>{
         const x=xOf(step,oi);
         const active = flowDone.has(step.id) && oi===selIdx;
-        lines+=`<path d="M ${px} ${py} C ${px} ${py+66}, ${x} ${y-66}, ${x} ${y}" fill="none" stroke="${active?'#ff7a59':'#f3d3ae'}" stroke-width="${active?0.9:0.45}"/>`;
+        lines+=`<path d="M ${px} ${py} C ${px} ${py+59}, ${x} ${y-59}, ${x} ${y}" fill="none" stroke="${active?'#ff7a59':'#f3d3ae'}" stroke-width="${active?0.9:0.45}"/>`;
       });
     }
     step.opts.forEach((o,oi)=>{
