@@ -85,7 +85,13 @@ footer{margin-top:64px;font-size:13px;color:var(--muted)}
 </section>
 
 <section>
-  <h2>지원 가능한 대학</h2>
+  <h2>전형으로 보기</h2>
+  <p class="lede" style="font-size:15px;margin-bottom:14px">경로는 모두 열려 있습니다. 강점에 따라 순서만 바뀝니다.</p>
+  <div class="chips" id="routeChips"></div>
+</section>
+
+<section>
+  <h2 id="uniTitle">지원 가능한 대학</h2>
   <div class="count" id="bigCount"></div>
   <div id="uniList" style="margin-top:18px"></div>
 </section>
@@ -106,8 +112,8 @@ footer{margin-top:64px;font-size:13px;color:var(--muted)}
 <footer>EJU GUIDE · eju.sosiabroad.com</footer>
 </div>
 
-<script src="data.js?v=20261228g"></script>
-<script src="strategy.js?v=20261228g"></script>
+<script src="data.js?v=20261229a"></script>
+<script src="strategy.js?v=20261229a"></script>
 <script>
 // 본질만: 자격 + 강점 → 경로 + 대학 + 요강 링크
 const state = { who:'korea', field:'all', status:'all', when:'2028',
@@ -126,6 +132,41 @@ const STRENGTHS = [
 ];
 const on = new Set();
 const STATUS_LABEL = { ok:'지원 가능', review:'개별심사·문의', no:'지원 불가' };
+
+
+// 전형별 대표 대학 — 공식 링크
+const ROUTE_UNIS = {
+  english: [
+    ['와세다대학 국제교양학부 SILS AO','영어 수업 · 서류 종합','https://www.waseda.jp/fire/sils/en/applicants/admission/'],
+    ['게이오대학 경제학부 PEARL','9월 입학 · IB 또는 SAT 필수','https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/'],
+    ['게이오대학 SFC GIGA','영어 기반 · 온라인 서류만','https://www.keio.ac.jp/en/admissions/faculty/examinations/ao-giga-sfc-pem/'],
+    ['조치대학 국제교양학부 FLA','영어 학위 · SAT/ACT 필수 (IB·A-Level 면제)','https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/qual/'],
+    ['ICU English Language Based Admissions','TOEFL 신 4.5 이상 (2028부터 5.0)','https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/'],
+    ['메이지대학 국제일본학부 English Track','9월 입학 · TOEFL 구 80 이상','https://www.meiji.ac.jp/cip/english/undergraduate/nippon/englishtrack/'],
+  ],
+  sat: [
+    ['게이오대학 PEARL','IB Diploma 또는 SAT만 인정','https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/'],
+    ['조치대학 FLA','SAT 또는 ACT 필수','https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/qual/'],
+    ['아오야마가쿠인대학 영미문학과','SAT/ACT 필수 · TOEFL 신 4.0 이상','https://www.aoyama.ac.jp/admission/undergraduate/examination/exam_foreign_student.html'],
+    ['ICU Type A','SAT·ACT·IB·A-Level 점수 제출','https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/'],
+    ['도쿄대학 College of Design','공식 기대 수준 SAT 1480 이상 · IB 38 이상','https://design.adm.u-tokyo.ac.jp/admissions/application-guidelines-2027/route-b'],
+  ],
+  ao: [
+    ['호세이대학 GIS 자기추천 A기준','해외 교육제도 출신 · 영어 최저기준 없음','https://www.hosei.ac.jp/gis/info/article-20260610185547/'],
+    ['메이지대학 종합형 (학부별)','외국학교·IB 자격 포함','https://www.meiji.ac.jp/exam/reference/tgansho.html'],
+    ['주오대학 종합형 (학부별)','외국 12년·지정 외국학교 자격 포함','https://www.chuo-u.ac.jp/connect/admission/special/guide'],
+    ['릿쿄대학 자유선발·국제코스','외국 교육제도 출신은 사전심사','https://www.rikkyo.ac.jp/admissions/undergraduate/guidelines/form.html'],
+    ['가쿠슈인대학 종합형선발 (외국인유학생)','EJU·JLPT 최저점 없음 명시','https://www.univ.gakushuin.ac.jp/admissions/docs/foreigner_guide2027.pdf'],
+  ],
+  jlpt: [
+    ['아오야마가쿠인대학 문·교육인간·종합문화정책','JLPT N1 응시로 EJU 일본어 대체','https://www.aoyama.ac.jp/admission/undergraduate/examination/exam_foreign_student.html'],
+    ['아오야마가쿠인대학 국제정치경제·이공','JLPT N1 합격으로 대체','https://www.aoyama.ac.jp/admission/undergraduate/examination/exam_foreign_student.html'],
+    ['릿쿄대학 이문화커뮤니케이션 서류선발','EJU 불요 · JLPT N3 이상 (2028부터 N2)','https://www.rikkyo.ac.jp/admissions/undergraduate/guidelines/form.html'],
+    ['가쿠슈인대학 국제문화교류','JLPT N1 합격이 출원자격','https://www.univ.gakushuin.ac.jp/admissions/docs/foreigner_guide2027.pdf'],
+  ],
+};
+let routeFilter = 'all';
+const ROUTES = [['all','전부'],['eju','EJU 유학생 전형'],['english','영어 프로그램 AO'],['sat','SAT · IB'],['ao','AO · 종합형'],['jlpt','JLPT 대체']];
 
 function render(){
   // 강점 칩
@@ -154,8 +195,28 @@ function render(){
       </ol>`;
   }
 
-  // 대학
-  const unis = UNIS.map(u => ({...u, status: u.elig[state.who]}));
+  // 전형 칩
+  $('#routeChips').innerHTML = ROUTES.map(([id,label]) =>
+    `<button class="chip" data-route="${id}" aria-pressed="${routeFilter===id}">${label}</button>`).join('');
+  document.querySelectorAll('#routeChips button').forEach(btn =>
+    btn.addEventListener('click', () => { routeFilter = btn.dataset.route; render(); }));
+
+  // 대학 — EJU 외 전형은 대표 대학 목록
+  if (routeFilter !== 'all' && routeFilter !== 'eju') {
+    const list = ROUTE_UNIS[routeFilter];
+    $('#uniTitle').textContent = ROUTES.find(r=>r[0]===routeFilter)[1] + ' 대표 대학';
+    $('#bigCount').innerHTML = `<b>${list.length}</b>곳`;
+    $('#uniList').innerHTML = list.map(([name,note,url]) => `
+      <article class="uni">
+        <div class="uni-top"><span class="uni-name">${name}</span></div>
+        <div class="uni-progs">${note}</div>
+        <div class="uni-links"><a href="${url}" target="_blank" rel="noopener">공식 요강</a></div>
+      </article>`).join('');
+    return;
+  }
+  $('#uniTitle').textContent = routeFilter==='eju' ? 'EJU 유학생 전형으로 지원 가능한 대학' : '지원 가능한 대학';
+  const unis = UNIS.map(u => ({...u, status: u.elig[state.who]}))
+    .filter(u => routeFilter==='all' || u.status==='ok');
   const counts = {ok:0, review:0, no:0};
   unis.forEach(u => counts[u.status]++);
   $('#bigCount').innerHTML = `<b>${counts.ok}</b>곳 <span style="font-size:16px;color:var(--muted)">개별심사 ${counts.review}곳 · 불가 ${counts.no}곳</span>`;
