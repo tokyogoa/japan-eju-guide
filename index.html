@@ -113,8 +113,8 @@ footer{margin-top:64px;font-size:13px;color:var(--muted)}
 <footer>EJU GUIDE · eju.sosiabroad.com</footer>
 </div>
 
-<script src="data.js?v=20261229a"></script>
-<script src="strategy.js?v=20261229a"></script>
+<script src="data.js?v=20261229b"></script>
+<script src="strategy.js?v=20261229b"></script>
 <script>
 // 본질만: 자격 + 강점 → 경로 + 대학 + 요강 링크
 const state = { who:'korea', field:'all', status:'all', when:'2028',
@@ -230,6 +230,7 @@ function render(){
           <span class="uni-name">${u.nameKo}</span>
           <span class="badge ${u.status}">${STATUS_LABEL[u.status]}</span>
         </div>
+        ${u.status!=='ok' ? `<div class="uni-progs" style="color:#8a4a2b">${(u.eligNote[state.who]||'').split('。')[0].split('. ')[0]}.</div>` : ''}
         <div class="uni-progs">${u.programs.map(p=>p.faculty).join(' · ')}</div>
         <div class="uni-links"><a href="${u.source}" target="_blank" rel="noopener">공식 요강 (PDF)</a></div>
       </article>`).join('');
