@@ -134,6 +134,7 @@ function render(){
   }).join('') || '<div class="uni">이 계열에 해당하는 학과군이 없습니다.</div>';
 
   renderTimeline();
+  if (typeof renderStrategy === 'function') renderStrategy();
 }
 
 function renderTimeline(){
@@ -181,6 +182,7 @@ function buildSources(){
 }
 
 buildScores();
+if (typeof buildDiag === 'function') buildDiag();
 bindChoices('#whoChoices','who','who');
 bindChoices('#whenChips','when','when');
 bindChoices('#fieldChips','field','field');

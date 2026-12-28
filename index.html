@@ -114,6 +114,12 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
   background:#fff;color:var(--ink);padding:11px 18px;cursor:pointer;text-decoration:none}
 .sticky-bar .primary{background:var(--ink);color:#fff}
 .hidden{display:none!important}
+.diag-q{padding:14px 0;border-top:1px solid var(--hair)}
+.diag-q:first-of-type{border-top:0}
+.diag-qt{font-weight:800;margin-bottom:10px}
+.fitbar{height:8px;background:#eee;margin-top:12px}
+.fitbar i{display:block;height:100%;background:var(--ink)}
+.strat-top{padding:18px 0 4px}
 </style>
 </head>
 <body>
@@ -131,6 +137,15 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
     <span>2028年度 요강은 대부분 미공표 — 공개 시 재확인 필요</span>
   </div>
 </header>
+
+<section class="frame step" id="strategy">
+  <div class="step-head"><span class="step-no">00</span><span class="step-title">전략 진단</span><span class="step-sub">SAT · AO · EJU · 영어 프로그램</span></div>
+  <div class="step-body">
+    <p class="note" style="margin-top:0">실력과 조건을 고르면, 여덟 가지 경로 중 무엇이 맞는지 순서대로 제안합니다. 먼저 아래 <b>01 자격</b>에서 학력을 고른 뒤 진단을 보세요. 자격에 따라 순위가 바뀝니다.</p>
+    <div id="diagQuestions"></div>
+    <div id="strategyResult" style="margin-top:8px"></div>
+  </div>
+</section>
 
 <section class="frame step" id="step1">
   <div class="step-head"><span class="step-no">01</span><span class="step-title">나는 누구인가</span><span class="step-sub">자격이 여기서 갈립니다</span></div>
@@ -235,12 +250,14 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 </div>
 
 <nav class="sticky-bar">
+  <a href="#strategy">00 전략</a>
   <a href="#step1">01 자격</a>
   <a href="#step4">04 점수</a>
   <a href="#result" class="primary">결과 보기</a>
 </nav>
 
 <script src="data.js"></script>
+<script src="strategy.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
