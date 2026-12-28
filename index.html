@@ -189,6 +189,45 @@ details.prog[open] summary::after{content:'접기'}
 .dg-node.now .dg-label{color:var(--navy);font-size:13px}
 .dg-node.sel .dg-label{color:var(--navy)}
 @media(max-width:640px){.dg-node{width:76px}.dg-label{font-size:11px}.diagram{height:560px}}
+
+/* 정감 있고 귀엽게 — 따뜻한 색, 둥근 형태 */
+:root{--bg:#fff6ec;--paper:#fffdf9;--navy:#2b3a67;--red:#ff7a59;--hair:#f3e2d3;--line:#f0ddca;--muted:#8a7a6d}
+body{background:radial-gradient(600px 300px at 15% -50px,#ffe3c2,transparent),radial-gradient(500px 260px at 90% 0,#ffd9d2,transparent),var(--bg)}
+.frame{border-radius:26px;box-shadow:0 6px 24px rgba(190,120,60,.10);border-color:#f5e3d0}
+header.frame{background:linear-gradient(135deg,#fffdf9,#fff1de)}
+.kicker{color:#e56b4a}
+h1 .thin{color:#e56b4a;font-weight:700}
+.lede b{color:#e56b4a}
+.meta{border-top:2px dotted #f0cfae}
+.shapes i{opacity:.9}
+.flow-head-no{background:#ff7a59}
+.flow-now{background:#ffe9d6;color:#c2542f}
+.flow-title{color:#2b3a67}
+.diagram{background:linear-gradient(180deg,#fff8ef,#fff3e4);border:2px dotted #f3d3ae}
+.dg-dot{border-color:#f0c49a;background:#fffaf3}
+.dg-node.now .dg-dot{border-color:#ff7a59;box-shadow:0 0 0 7px #ffe3d3}
+.dg-node.sel .dg-dot{background:#ff7a59;border-color:#ff7a59}
+.dg-node:hover:not(:disabled) .dg-dot{border-color:#ff7a59}
+.dg-node.now .dg-label,.dg-node.sel .dg-label{color:#c2542f}
+.node.done .dot{background:#ff7a59}
+.node.now .dot{border-color:#ff7a59}
+.node.now .node-label,.node-val{color:#c2542f}
+.link{background:#f3d3ae}
+.step-no{background:#ffb25e;color:#7a3c14}
+.choice,.chip,.prog,.check label{border-radius:18px;background:#fffaf3;border-color:#f3e2d3}
+.choice:hover{border-color:#ffb25e;background:#fff3e2}
+.choice[aria-pressed="true"]{background:#ffe9d6;border-color:#ff7a59}
+.chip[aria-pressed="true"],.mini[aria-pressed="true"]{background:#ff7a59;border-color:#ff7a59}
+.badge.ok{background:#dff3e4}.badge.review{background:#fff0cf}.badge.no{background:#ffe0d9}
+.elig-note{background:#fff3e2}
+.fold-btn{background:#ffe9d6;color:#c2542f}
+.src-btn,.primary-btn{background:#ff7a59}
+.ghost-btn{color:#c2542f;border-color:#f3c9a8}
+.fitbar i{background:linear-gradient(90deg,#ffb25e,#ff7a59)}
+.flow-result{background:linear-gradient(135deg,#ffe9d6,#ffe0d9)}
+.sticky-bar{background:rgba(255,250,243,.94);border-top:2px dotted #f0cfae}
+.sticky-bar .primary{background:#ff7a59;border-color:#ff7a59}
+details.prog summary::after{background:#ffe9d6;color:#c2542f}
 </style>
 </head>
 <body>
@@ -196,7 +235,7 @@ details.prog[open] summary::after{content:'접기'}
 
 <header class="frame">
   <div class="shapes" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i></div>
-  <div class="kicker">EJU GUIDE <span class="dot">●</span> 일본 대학 입시 경로 진단</div>
+  <div class="kicker">★ EJU GUIDE <span class="dot">●</span> 일본 대학 입시 경로 진단</div>
   <h1>일본 대학 입시,<br><span class="thin">내 경로 찾기</span></h1>
   <p class="lede">고르면 이어집니다. <b>EJU · SAT · AO</b> 중 내 경로와 지원 가능 대학이 나옵니다.</p>
   <div class="meta">

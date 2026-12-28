@@ -82,7 +82,7 @@ function flowDiagramHTML(){
       step.opts.forEach((o,oi)=>{
         const x=xOf(step,oi);
         const active = flowDone.has(step.id) && oi===selIdx;
-        lines+=`<path d="M ${px} ${py} C ${px} ${py+59}, ${x} ${y-59}, ${x} ${y}" fill="none" stroke="${active?'#132656':'#dde2ec'}" stroke-width="${active?0.9:0.45}"/>`;
+        lines+=`<path d="M ${px} ${py} C ${px} ${py+59}, ${x} ${y-59}, ${x} ${y}" fill="none" stroke="${active?'#ff7a59':'#f3d3ae'}" stroke-width="${active?0.9:0.45}"/>`;
       });
     }
     nodes+=`<div class="dg-level" style="top:${y-11}px">${step.label}</div>`;
