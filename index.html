@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EJU GUIDE — 일본 대학 유학생 전형 가이드</title>
+<meta name="description" content="한국인과 일본 거주 한국인을 위한 일본 대학 외국인 유학생(EJU) 전형 단계별 가이드. 공식 요강 근거, 학과별 EJU 과목·영어 기준·출원 시기.">
+<meta property="og:title" content="EJU GUIDE — 일본 대학 유학생 전형 가이드">
+<meta property="og:description" content="단계만 따라가면 지원 가능 대학, 학과, EJU·TOEFL 기준, 준비 순서가 나옵니다. 공식 요강 근거 표기.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#141414; --muted:#6b6b6b; --line:#141414; --hair:#e3e3e3;
+  --bg:#f7f7f5; --paper:#fff; --navy:#132656; --blue:#1d4ed8; --red:#d92323; --gold:#f5c842;
+  --ok:#0f6b3a; --warn:#9a6200; --no:#b3261e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans",sans-serif;
+  font-size:16px;line-height:1.55;letter-spacing:-.01em}
+a{color:var(--navy);text-underline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 80px}
+/* frame */
+.frame{background:var(--paper);border:1.5px solid var(--line)}
+header.frame{padding:28px 24px 22px;position:relative;overflow:hidden}
+.kicker{font-size:12px;letter-spacing:.28em;font-weight:700}
+.kicker .dot{color:var(--red)}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.05;margin:10px 0 8px;font-weight:800;letter-spacing:-.03em}
+h1 .thin{font-weight:300}
+.lede{font-size:17px;max-width:34em;margin:0}
+.meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--hair);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta b{color:var(--ink)}
+.shapes{position:absolute;right:22px;top:22px;display:flex;gap:10px;align-items:flex-end}
+.shapes i{display:block}
+.shapes .c{width:26px;height:26px;border-radius:50%;background:var(--gold)}
+.shapes .s{width:24px;height:24px;background:var(--navy)}
+.shapes .t{width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:24px solid var(--red)}
+@media(max-width:560px){.shapes{display:none}}
+/* steps */
+.step{margin-top:18px}
+.step-head{display:flex;align-items:baseline;gap:14px;padding:18px 24px 4px}
+.step-no{font-size:30px;font-weight:200;line-height:1}
+.step-title{font-size:20px;font-weight:800}
+.step-sub{color:var(--muted);font-size:14px;margin-left:auto;text-align:right}
+.step-body{padding:14px 24px 24px}
+.choices{display:grid;gap:10px}
+.choices.c3{grid-template-columns:repeat(3,1fr)}
+.choices.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.choices.c3,.choices.c2{grid-template-columns:1fr}}
+.choice{appearance:none;text-align:left;background:var(--paper);border:1.5px solid var(--hair);
+  padding:16px;cursor:pointer;font:inherit;color:inherit;position:relative}
+.choice:hover{border-color:var(--ink)}
+.choice[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.choice[aria-pressed="true"]::after{content:"✓";position:absolute;right:12px;top:10px;font-weight:800}
+.choice .t{font-weight:800;font-size:16px;display:block;padding-right:22px}
+.choice .d{color:var(--muted);font-size:13.5px;display:block;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1.5px solid var(--hair);background:#fff;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* scores */
+.score{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--hair);align-items:center}
+.score:first-child{border-top:0}
+.score label{font-weight:700}
+.score .hint{color:var(--muted);font-size:13px;font-weight:400;display:block}
+.score output{font-size:26px;font-weight:200;min-width:92px;text-align:right;font-variant-numeric:tabular-nums}
+.score output small{font-size:13px;color:var(--muted)}
+.score input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--ink);height:32px;margin:0}
+.score .none-btn{grid-column:1/-1;justify-self:start}
+.mini{appearance:none;border:1px solid var(--hair);background:#fff;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;border-radius:999px;color:var(--muted)}
+.mini[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* result */
+.result-head{padding:20px 24px 0}
+.big-count{font-size:clamp(40px,10vw,64px);font-weight:200;line-height:1}
+.big-count b{font-weight:800}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:16px 24px 0}
+.uni{border-top:1.5px solid var(--line);padding:18px 24px}
+.uni-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.uni-name{font-size:21px;font-weight:800}
+.uni-ja{color:var(--muted);font-size:14px}
+.badge{font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 10px;border:1.5px solid currentColor;border-radius:999px;margin-left:auto;white-space:nowrap}
+.badge.ok{color:var(--ok)} .badge.review{color:var(--warn)} .badge.no{color:var(--no)}
+.uni-meta{color:var(--muted);font-size:14px;margin-top:2px}
+.prog{margin-top:12px;border:1px solid var(--hair);padding:14px 16px}
+.prog .fac{font-weight:800}
+.rows{margin-top:8px;display:grid;gap:6px;font-size:14.5px}
+.row{display:grid;grid-template-columns:86px 1fr;gap:10px}
+.row .k{color:var(--muted);font-weight:700;font-size:13px;padding-top:2px}
+.verdict{font-weight:800}
+.verdict.ok{color:var(--ok)} .verdict.short{color:var(--no)} .verdict.na{color:var(--muted)}
+.src{font-size:13px;margin-top:12px;color:var(--muted)}
+.elig-note{font-size:14px;background:#fafafa;border-left:3px solid var(--ink);padding:10px 14px;margin-top:12px}
+/* timeline / checklist */
+.tl{display:grid;gap:0}
+.tl-item{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--hair)}
+.tl-item:first-child{border-top:0}
+.tl-when{font-weight:800;font-size:14px}
+.tl-what b{display:block}
+.tl-what span{color:var(--muted);font-size:14px}
+.check{display:grid;gap:10px}
+.check label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--hair);padding:14px 16px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.check .d{color:var(--muted);font-size:14px;display:block}
+.note{font-size:14px;color:var(--muted)}
+.note b{color:var(--ink)}
+details{border-top:1px solid var(--hair);padding:14px 0}
+summary{font-weight:800;cursor:pointer}
+.src-list{font-size:14px;display:grid;gap:8px;margin-top:10px;word-break:break-all}
+footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+.redline{width:44px;height:4px;background:var(--red);margin:0 auto 14px}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1.5px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:10}
+.sticky-bar a,.sticky-bar button{appearance:none;font:inherit;font-weight:800;border:1.5px solid var(--ink);
+  background:#fff;color:var(--ink);padding:11px 18px;cursor:pointer;text-decoration:none}
+.sticky-bar .primary{background:var(--ink);color:#fff}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="frame">
+  <div class="shapes" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i></div>
+  <div class="kicker">EJU GUIDE <span class="dot">●</span> TOKYO</div>
+  <h1>일본 대학<br><span class="thin">유학생 전형 가이드</span></h1>
+  <p class="lede">네 단계만 고르면, 지원할 수 있는 대학과 학과, 필요한 EJU 과목과 영어 기준, 준비 순서가 나옵니다.</p>
+  <div class="meta">
+    <span>기준 <b>2027年度 공식 요강</b></span>
+    <span>확인일 <b>2026-12-28</b></span>
+    <span>수록 <b>도쿄권 16개 대학</b></span>
+    <span>2028年度 요강은 대부분 미공표 — 공개 시 재확인 필요</span>
+  </div>
+</header>
+
+<section class="frame step" id="step1">
+  <div class="step-head"><span class="step-no">01</span><span class="step-title">나는 누구인가</span><span class="step-sub">자격이 여기서 갈립니다</span></div>
+  <div class="step-body">
+    <div class="choices c3" id="whoChoices">
+      <button class="choice" data-who="korea" aria-pressed="true"><span class="t">한국에서 고등학교 졸업</span><span class="d">한국 고교 졸업(예정) 후 일본 대학 지원. 유학생 전형의 표준 자격입니다.</span></button>
+      <button class="choice" data-who="foreignJP" aria-pressed="false"><span class="t">일본 내 외국학교 재학·졸업</span><span class="d">동경한국학교 등 일본 소재 외국학교. 대학마다 판정이 크게 갈립니다.</span></button>
+      <button class="choice" data-who="japanHS" aria-pressed="false"><span class="t">일본 일반 고등학교 졸업</span><span class="d">외국 국적이지만 일본 교육과정 수료. 유학생 전형은 대부분 제한됩니다.</span></button>
+    </div>
+    <p class="note" style="margin-top:14px">공통 전제: 외국 국적, 12년 교육과정 수료(예정), 일본 대학 학부 1학년 입학. 대학별 세부 자격(재적 기간·거주지 등)은 각 카드의 근거와 공식 요강에서 확인하세요.</p>
+  </div>
+</section>
+
+<section class="frame step" id="step2">
+  <div class="step-head"><span class="step-no">02</span><span class="step-title">언제 입학하나</span><span class="step-sub">출원 역산의 기준</span></div>
+  <div class="step-body">
+    <div class="chips" id="whenChips">
+      <button class="chip" data-when="2027" aria-pressed="false">2027년 4월 입학</button>
+      <button class="chip" data-when="2028" aria-pressed="true">2028년 4월 입학</button>
+      <button class="chip" data-when="later" aria-pressed="false">아직 정하지 않음</button>
+    </div>
+    <p class="note" id="whenNote" style="margin-top:14px"></p>
+  </div>
+</section>
+
+<section class="frame step" id="step3">
+  <div class="step-head"><span class="step-no">03</span><span class="step-title">어느 계열인가</span><span class="step-sub">학과군으로 좁힙니다</span></div>
+  <div class="step-body">
+    <div class="chips" id="fieldChips">
+      <button class="chip" data-field="all" aria-pressed="true">전체</button>
+      <button class="chip" data-field="law" aria-pressed="false">법·정치</button>
+      <button class="chip" data-field="business" aria-pressed="false">상·경영·경제</button>
+      <button class="chip" data-field="intl" aria-pressed="false">국제·외국어</button>
+      <button class="chip" data-field="human" aria-pressed="false">인문·문화·사회</button>
+      <button class="chip" data-field="science" aria-pressed="false">이공·자연</button>
+    </div>
+  </div>
+</section>
+
+<section class="frame step" id="step4">
+  <div class="step-head"><span class="step-no">04</span><span class="step-title">내 점수</span><span class="step-sub">없으면 「아직 없음」</span></div>
+  <div class="step-body" id="scores"></div>
+</section>
+
+<section class="frame step" id="result">
+  <div class="result-head">
+    <div class="kicker">RESULT</div>
+    <div class="big-count" id="bigCount"></div>
+    <p class="note" id="resultNote" style="margin-top:8px"></p>
+  </div>
+  <div class="filters chips" id="statusFilters">
+    <button class="chip" data-status="all" aria-pressed="true">전부</button>
+    <button class="chip" data-status="ok" aria-pressed="false">지원 가능</button>
+    <button class="chip" data-status="review" aria-pressed="false">개별심사·문의</button>
+    <button class="chip" data-status="no" aria-pressed="false">지원 불가</button>
+  </div>
+  <div id="uniList" style="margin-top:8px"></div>
+</section>
+
+<section class="frame step" id="eju-basics">
+  <div class="step-head"><span class="step-no">EJU</span><span class="step-title">시험 자체</span><span class="step-sub">JASSO 공식</span></div>
+  <div class="step-body">
+    <div class="choices c3">
+      <div class="choice" style="cursor:default"><span class="t" style="font-size:30px;font-weight:200">400<span style="font-size:15px;color:var(--muted)"> + 기술 50</span></span><span class="d">일본어 — 독해·청해·청독해 400점, 기술 50점은 별도 채점</span></div>
+      <div class="choice" style="cursor:default"><span class="t" style="font-size:30px;font-weight:200">200<span style="font-size:15px;color:var(--muted)"> × 기초과목</span></span><span class="d">종합과목 / 수학 코스1·2 / 이과(2과목) 각 200점. 종합과 이과는 동시 선택 불가</span></div>
+      <div class="choice" style="cursor:default"><span class="t" style="font-size:30px;font-weight:200">연 2회</span><span class="d">2027년 제1회 6월 20일, 제2회 11월 14일. 서울·부산에서도 실시</span></div>
+    </div>
+    <p class="note" style="margin-top:14px">성적은 JASSO 기준 2년(과거 4회분) 이용 가능하지만, <b>대학이 유효 회차를 지정하는 경우가 대부분</b>이라 실제 범위는 대학 요강이 정합니다. 복수 회차 응시 시 1회차만 골라 제출하며 과목별 조합은 안 됩니다. 출제 언어는 일본어·영어 중 선택(일본어 과목 제외)하되 대학 지정이 우선입니다.
+    <a href="https://www.jasso.go.jp/ryugaku/eju/about/eju_guide/2027.html" target="_blank" rel="noopener">JASSO 2027年度 실시요항</a></p>
+  </div>
+</section>
+
+<section class="frame step" id="timeline">
+  <div class="step-head"><span class="step-no">05</span><span class="step-title">준비 순서</span><span class="step-sub" id="tlSub"></span></div>
+  <div class="step-body"><div class="tl" id="tlList"></div>
+  <p class="note" style="margin-top:12px">일정은 2027年度 요강의 패턴을 입학 연도에 맞춰 옮긴 <b>예상</b>입니다. 확정 일정은 해당 연도 요강이 정합니다.</p></div>
+</section>
+
+<section class="frame step" id="checklist">
+  <div class="step-head"><span class="step-no">06</span><span class="step-title">출원 체크리스트</span><span class="step-sub">이 기기에 저장됩니다</span></div>
+  <div class="step-body"><div class="check" id="checkList"></div></div>
+</section>
+
+<section class="frame step" id="about">
+  <div class="step-head"><span class="step-no">07</span><span class="step-title">읽는 법 · 출처</span></div>
+  <div class="step-body">
+    <p class="note"><b>「최저점 없음」은 쉽다는 뜻이 아닙니다.</b> 대부분의 대학은 합격자 EJU·영어 평균을 공식 발표하지 않습니다. 이 앱의 수치는 요강에 적힌 <b>출원 자격 기준</b>만이며, 합격선은 아닙니다. 비공식 합격 목안은 넣지 않았습니다.</p>
+    <p class="note"><b>TOEFL 신척도:</b> 2026년 1월 21일 이후 응시분은 1.0~6.0 신척도가 기준입니다. 구척도 병기는 요강 표기를 따랐습니다.</p>
+    <p class="note"><b>최종 확인:</b> 출원 전 반드시 각 대학 공식 요강 원문과, 자격이 애매하면 대학 입시과 서면 답변으로 확정하세요. 이 앱은 안내 도구이며 대학의 판정을 대신하지 않습니다.</p>
+    <details>
+      <summary>공식 출처 전체 목록</summary>
+      <div class="src-list" id="srcList"></div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="redline"></div>
+  EJU GUIDE · 공식 요강 근거 표기 · 확인일 2026-12-28<br>
+  틀린 곳을 찾으면 공식 요강 링크와 함께 알려주세요.
+</footer>
+</div>
+
+<nav class="sticky-bar">
+  <a href="#step1">01 자격</a>
+  <a href="#step4">04 점수</a>
+  <a href="#result" class="primary">결과 보기</a>
+</nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
