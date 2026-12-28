@@ -106,8 +106,8 @@ footer{margin-top:64px;font-size:13px;color:var(--muted)}
 <footer>EJU GUIDE · eju.sosiabroad.com</footer>
 </div>
 
-<script src="data.js?v=20261228f"></script>
-<script src="strategy.js?v=20261228f"></script>
+<script src="data.js?v=20261228g"></script>
+<script src="strategy.js?v=20261228g"></script>
 <script>
 // 본질만: 자격 + 강점 → 경로 + 대학 + 요강 링크
 const state = { who:'korea', field:'all', status:'all', when:'2028',
@@ -115,14 +115,14 @@ const state = { who:'korea', field:'all', status:'all', when:'2028',
 const $ = s => document.querySelector(s);
 
 const STRENGTHS = [
-  ['jp','일본어 잘해요', ()=>{diag.jlpt='n2'}, ()=>{diag.jlpt='none'}],
-  ['eju','EJU 점수 좋아요', ()=>{diag.jlpt='n1try'}, ()=>{diag.jlpt='none'}],
-  ['eng','TOEIC · TOEFL 강해요', ()=>{diag.toefl='4.5'; diag.lang='both'}, ()=>{diag.toefl='none'}],
-  ['sat','SAT · IB 있어요', ()=>{diag.sat='1350'; diag.lang='both'}, ()=>{diag.sat='none'}],
-  ['grades','내신 좋아요', ()=>{diag.grades='high'}, ()=>{diag.grades='mid'}],
-  ['act','활동 · 에세이 강해요', ()=>{diag.activity='high'}, ()=>{diag.activity='mid'}],
-  ['math','수학 강해요', ()=>{diag.math='high'}, ()=>{diag.math='mid'}],
-  ['talk','면접 자신 있어요', ()=>{diag.activity='high'}, ()=>{diag.activity='mid'}],
+  ['n1','JLPT N1 합격', ()=>{diag.jlpt='n1'}, ()=>{diag.jlpt='none'}],
+  ['eju','EJU 일본어 320점 이상', ()=>{diag.jlpt='n1try'}, ()=>{diag.jlpt='none'}],
+  ['toefl','TOEFL 신 4.5 이상 · TOEIC 850 이상', ()=>{diag.toefl='4.5'; diag.lang='both'}, ()=>{diag.toefl='none'}],
+  ['sat','SAT 1400 이상', ()=>{diag.sat='1480'; diag.lang='both'}, ()=>{diag.sat='none'}],
+  ['ib','IB 36 이상', ()=>{diag.ib='36'; diag.lang='both'}, ()=>{diag.ib='none'}],
+  ['grades','내신 상위권', ()=>{diag.grades='high'}, ()=>{diag.grades='mid'}],
+  ['act','활동 · 에세이 강함', ()=>{diag.activity='high'}, ()=>{diag.activity='mid'}],
+  ['math','수학 강함 (EJU 수학 140 이상)', ()=>{diag.math='high'}, ()=>{diag.math='mid'}],
 ];
 const on = new Set();
 const STATUS_LABEL = { ok:'지원 가능', review:'개별심사·문의', no:'지원 불가' };
