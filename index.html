@@ -96,6 +96,13 @@ footer{margin-top:64px;font-size:13px;color:var(--muted)}
   <div id="uniList" style="margin-top:18px"></div>
 </section>
 
+<section>
+  <h2>최신 자료 확인</h2>
+  <p class="lede" style="font-size:15px">기준과 추천은 공식 요강이 최신입니다. 아래 버튼을 누르면 각 대학 공식 요강 링크를 지금 다시 확인합니다.</p>
+  <p style="margin-top:14px"><button class="chip" id="refreshBtn">최신 자료 다시 확인</button></p>
+  <div id="refreshResult" style="margin-top:12px"></div>
+</section>
+
 <details>
   <summary>기준과 출처</summary>
   <p>「대학에 먼저 물어봐야 함」은 지원 자격이 요강만으로 확정되지 않아, 출원 전에 대학에 개별 심사 신청이나 문의가 필요한 경우입니다.</p>
@@ -245,6 +252,23 @@ document.querySelectorAll('#whoChoices button').forEach(btn =>
   }));
 
 render();
+
+document.getElementById('refreshBtn').addEventListener('click', async () => {
+  const out = document.getElementById('refreshResult');
+  out.innerHTML = '<p class="empty">공식 요강 링크를 확인하고 있습니다…</p>';
+  const targets = UNIS.map(u => [u.nameKo, u.source]);
+  let ok = 0; const failed = [];
+  await Promise.all(targets.map(async ([name,url]) => {
+    try {
+      await fetch(url, {method:'HEAD', mode:'no-cors', cache:'no-store'});
+      ok++;
+    } catch(e) { failed.push(name); }
+  }));
+  const now = new Date().toLocaleString('ko-KR', {timeZone:'Asia/Tokyo'});
+  out.innerHTML = `<p><b>${now}</b> 확인 — 공식 요강 링크 ${targets.length}곳 중 <b>${ok}곳</b> 연결 확인${failed.length ? `, 연결 실패: ${failed.join(', ')}` : ''}.</p>
+    <p class="empty">링크 연결 확인입니다. 요강 내용이 바뀌었는지는 각 대학 공식 요강에서 확인하세요. 새 요강이 공개되면 기준을 갱신합니다.</p>`;
+  render();
+});
 </script>
 </body>
 </html>
