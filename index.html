@@ -9,119 +9,148 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--ink:#191919;--muted:#767676;--hair:#e8e8e8;--link:#1a56db;--accent:#e4572e}
+:root{--ink:#1d1d1f;--muted:#6e6e73;--bg:#f5f5f7;--card:#fff;--blue:#0066cc;--hair:#d2d2d7}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Hiragino Sans","Noto Sans KR",sans-serif;
-  font-size:17px;line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-.wrap{max-width:680px;margin:0 auto;padding:56px 24px 90px}
-a{color:var(--link);text-underline-offset:3px}
-.kicker{font-size:12px;font-weight:800;letter-spacing:.28em;color:var(--accent)}
-h1{font-size:clamp(36px,8vw,54px);line-height:1.08;letter-spacing:-.04em;margin:14px 0 12px;font-weight:800}
-.lede{font-size:18px;color:#444;margin:0;max-width:30em}
-.meta{margin-top:20px;font-size:13px;color:var(--muted)}
-section{margin-top:40px}
-h2{font-size:14px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin:0 0 14px}
-.row-choices{display:flex;flex-wrap:wrap;gap:8px 22px}
-.choice{appearance:none;background:none;border:0;font:inherit;color:var(--muted);font-weight:700;color:var(--muted);cursor:pointer;padding:4px 0}
-.choice[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
+  font-size:17px;line-height:1.55;letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:10;background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+nav .in{max-width:1024px;margin:0 auto;padding:0 22px;height:48px;display:flex;align-items:center;gap:26px;font-size:13px}
+nav b{font-size:15px;letter-spacing:.02em}
+nav a{color:var(--ink);opacity:.85}
+nav .sp{flex:1}
+.hero{text-align:center;padding:84px 22px 64px;background:linear-gradient(180deg,#fff,#fbfbfd)}
+.hero .kicker{font-size:15px;font-weight:700;color:#b64400;letter-spacing:.04em}
+h1{font-size:clamp(44px,9vw,80px);line-height:1.05;letter-spacing:-.035em;margin:12px auto 14px;font-weight:800;max-width:12em}
+.hero .lede{font-size:clamp(19px,3.4vw,26px);color:var(--muted);margin:0 auto;max-width:26em;line-height:1.4}
+.hero .meta{margin-top:22px;font-size:14px;color:var(--muted)}
+.stats{display:flex;justify-content:center;gap:clamp(24px,7vw,72px);margin-top:48px;flex-wrap:wrap}
+.stats div{text-align:center}
+.stats b{display:block;font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stats span{font-size:13px;color:var(--muted)}
+.band{background:var(--bg);padding:64px 22px}
+.band.white{background:#fff}
+.in{max-width:880px;margin:0 auto}
+h2{font-size:clamp(28px,5.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:0 0 8px}
+.sub{font-size:18px;color:var(--muted);margin:0 0 28px}
+.step{font-size:14px;font-weight:700;color:#b64400;letter-spacing:.05em;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{appearance:none;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;background:#fff;border:1.5px solid #d9d9d9;border-radius:999px;padding:9px 16px;transition:all .15s}
+.chip{appearance:none;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:12px 20px;transition:all .18s}
+.band.white .chip{background:#fff}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.result{border-top:2px solid var(--ink);padding-top:28px}
-.result .label{font-size:12px;font-weight:800;letter-spacing:.28em;color:var(--accent)}
-.result .top{font-size:clamp(30px,7vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin:10px 0 8px}
-.result .why{color:#444;margin:0}
-.result .next{margin:14px 0 0;font-weight:700}
-.rank{list-style:none;margin:28px 0 0;padding:0}
-.rank li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--hair)}
-.rank .n{color:var(--muted);font-weight:700;font-size:14px;width:18px}
-.rank .name{font-weight:700}
-.rank .fit{margin-left:auto;color:var(--muted);font-size:14px}
-.count{font-size:clamp(34px,8vw,50px);font-weight:200;line-height:1}
+.result .label{font-size:14px;font-weight:700;color:#b64400;letter-spacing:.05em}
+.result .top{font-size:clamp(36px,7vw,60px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:8px 0 10px}
+.result .why{font-size:19px;color:var(--muted);margin:0;max-width:34em}
+.result .next{margin:16px 0 0;font-weight:700;font-size:18px}
+.rank{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:12px}
+.rank li{background:var(--card);border-radius:18px;padding:18px 20px}
+.rank .row{display:flex;align-items:baseline;gap:12px}
+.rank .n{color:var(--muted);font-weight:700}
+.rank .name{font-weight:700;font-size:18px}
+.rank .fit{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:#e8e8ed;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2997ff,#a259ff);transition:width .5s ease}
+.count{font-size:clamp(40px,8vw,64px);font-weight:300;line-height:1;letter-spacing:-.03em;margin:6px 0 4px}
 .count b{font-weight:800}
-.uni{padding:16px 0;border-top:1px solid var(--hair)}
+#uniList{display:grid;gap:12px;margin-top:26px}
+@media(min-width:760px){#uniList{grid-template-columns:1fr 1fr}}
+.uni{background:var(--card);border-radius:18px;padding:22px}
+.band.white .uni{background:var(--bg)}
 .uni-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.uni-name{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.badge{font-size:12px;font-weight:800}
-.badge.ok{color:#1d7a3d}.badge.review{color:#a86a00}.badge.no{color:#b3261e}
-.uni-progs{color:#444;font-size:15px;margin-top:3px}
-.uni-links{margin-top:5px;font-size:15px}
-details{margin-top:56px;border-top:1px solid var(--hair);padding-top:18px}
-summary{cursor:pointer;font-weight:800}
-details p,details li{color:#444;font-size:15px}
-footer{margin-top:64px;font-size:13px;color:var(--muted)}
-.empty{color:var(--muted)}
+.uni-name{font-size:21px;font-weight:800;letter-spacing:-.025em}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.badge.ok{background:#e6f4ea;color:#137333}
+.badge.review{background:#fef7e0;color:#b06000}
+.badge.no{background:#fce8e6;color:#a50e0e}
+.uni-progs{color:var(--muted);font-size:15px;margin-top:6px}
+.uni-progs.reason{color:#8a4a2b}
+.uni-links{margin-top:10px;font-size:15px;font-weight:600}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details p,details li{color:var(--muted);font-size:15px}
+footer{background:var(--bg);padding:28px 22px;font-size:13px;color:var(--muted)}
+footer .in{max-width:1024px}
+.empty{color:var(--muted);font-size:18px}
+.pill-btn{background:var(--blue);color:#fff;border:0}
+.pill-btn:hover{border-color:var(--blue);opacity:.9}
 </style>
 </head>
 <body>
-<div class="wrap">
+<nav><div class="in"><b>EJU GUIDE</b><span class="sp"></span>
+<a href="#pick">내 경로 찾기</a><a href="#unis">대학</a><a href="#source">기준과 출처</a></div></nav>
 
-<header>
-  <div class="kicker">EJU GUIDE</div>
-  <h1>일본 대학 입시,<br>내 경로 찾기</h1>
-  <p class="lede">잘하는 것을 고르세요. 맞는 경로와 지원 가능한 대학이 나옵니다.</p>
+<header class="hero">
+  <div class="kicker">일본 대학 입시</div>
+  <h1>내 경로,<br>한눈에.</h1>
+  <p class="lede">잘하는 것을 고르세요. 맞는 전형과 지원 가능한 대학, 공식 요강까지 바로 나옵니다.</p>
   <p class="meta">2027年度 공식 요강 기준 · 확인일 2026-12-28 · 도쿄권 16개 대학</p>
+  <div class="stats">
+    <div><b>16</b><span>대학</span></div>
+    <div><b>53</b><span>학과군</span></div>
+    <div><b>8</b><span>입시 경로</span></div>
+    <div><b>100%</b><span>공식 요강 근거</span></div>
+  </div>
 </header>
 
-<section>
-  <h2>1 &nbsp;어디서 학교를 다녔나요</h2>
+<section class="band" id="pick"><div class="in">
+  <div class="step">STEP 1</div>
+  <h2>어디서 학교를 다녔나요</h2>
+  <p class="sub">지원 자격은 출신 학교에서 갈립니다.</p>
   <div class="chips" id="whoChoices">
     <button class="chip" data-who="korea" aria-pressed="true">한국 고교</button>
     <button class="chip" data-who="foreignJP" aria-pressed="false">동경한국학교 등 일본 내 외국학교</button>
     <button class="chip" data-who="japanHS" aria-pressed="false">일본 일반고</button>
   </div>
-</section>
-
-<section>
-  <h2>2 &nbsp;내가 잘하는 것</h2>
+  <div style="height:44px"></div>
+  <div class="step">STEP 2</div>
+  <h2>내가 잘하는 것</h2>
+  <p class="sub">해당하는 것을 모두 고르세요. 경로는 모두 열려 있고, 순서만 바뀝니다.</p>
   <div class="chips" id="strengthChips"></div>
-</section>
+</div></section>
 
-<section class="result" id="resultSection">
+<section class="band white result"><div class="in">
   <div class="label">내 경로</div>
   <div id="routeResult"><p class="empty">위에서 잘하는 것을 골라 주세요.</p></div>
-</section>
+</div></section>
 
-<section>
-  <h2>전형으로 보기</h2>
-  <p class="lede" style="font-size:15px;margin-bottom:14px">경로는 모두 열려 있습니다. 강점에 따라 순서만 바뀝니다.</p>
-  <div class="chips" id="routeChips"></div>
-</section>
-
-<section>
+<section class="band" id="unis"><div class="in">
+  <div class="step">전형으로 보기</div>
   <h2 id="uniTitle">지원 가능한 대학</h2>
+  <p class="sub">전형을 고르면 그 전형으로 갈 수 있는 대학만 남습니다.</p>
+  <div class="chips" id="routeChips" style="margin-bottom:30px"></div>
   <div class="count" id="bigCount"></div>
-  <div id="uniList" style="margin-top:18px"></div>
-</section>
+  <div id="uniList"></div>
+</div></section>
 
-<section>
+<section class="band white"><div class="in">
   <h2>최신 자료 확인</h2>
-  <p class="lede" style="font-size:15px">기준과 추천은 공식 요강이 최신입니다. 아래 버튼을 누르면 각 대학 공식 요강 링크를 지금 다시 확인합니다.</p>
-  <p style="margin-top:14px"><button class="chip" id="refreshBtn">최신 자료 다시 확인</button></p>
-  <div id="refreshResult" style="margin-top:12px"></div>
-</section>
+  <p class="sub">기준과 추천은 공식 요강이 최신입니다. 버튼을 누르면 각 대학 공식 요강 링크를 지금 다시 확인합니다.</p>
+  <button class="chip pill-btn" id="refreshBtn">최신 자료 다시 확인</button>
+  <div id="refreshResult" style="margin-top:16px"></div>
+  <div style="height:36px"></div>
+  <details id="source">
+    <summary>기준과 출처</summary>
+    <p>「대학에 먼저 물어봐야 함」은 지원 자격이 요강만으로 확정되지 않아, 출원 전에 대학에 개별 심사 신청이나 문의가 필요한 경우입니다.</p>
+    <p>적합도는 입력한 강점과 경로 요건의 맞음 정도입니다. 합격 확률이 아닙니다. 최저점이 없는 전형은 점수가 심사에 반영됩니다.</p>
+    <p>2028年度 요강은 대부분 미공표입니다. 아래 기준은 최신 공표본인 2027年度 요강이며, 요강 공개 시 재확인이 필요합니다. 조치·호세이 학과별 기준표처럼 공식 파일이 이미지라 확정 못 한 수치는 넣지 않았습니다.</p>
+    <ul>
+      <li><a href="https://www.jasso.go.jp/ryugaku/eju/about/eju_guide/2027.html" target="_blank" rel="noopener">JASSO EJU 실시요항</a></li>
+      <li><a href="https://www.jasso.go.jp/ryugaku/eju/about/prearrival_admission.html" target="_blank" rel="noopener">JASSO 도일 전 입학허가 안내</a></li>
+      <li><a href="https://www.waseda.jp/fire/sils/en/applicants/admission/" target="_blank" rel="noopener">와세다 SILS AO</a></li>
+      <li><a href="https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/" target="_blank" rel="noopener">게이오 PEARL</a></li>
+      <li><a href="https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/" target="_blank" rel="noopener">ICU English Language Based Admissions</a></li>
+    </ul>
+  </details>
+</div></section>
 
-<details>
-  <summary>기준과 출처</summary>
-  <p>「대학에 먼저 물어봐야 함」은 지원 자격이 요강만으로 확정되지 않아, 출원 전에 대학에 개별 심사 신청이나 문의가 필요한 경우입니다.</p>
-  <p>적합도는 입력한 강점과 경로 요건의 맞음 정도입니다. 합격 확률이 아닙니다. 최저점이 없는 전형은 점수가 심사에 반영됩니다.</p>
-  <p>2028年度 요강은 대부분 미공표입니다. 아래 기준은 최신 공표본인 2027年度 요강이며, 요강 공개 시 재확인이 필요합니다. 조치·호세이 학과별 기준표처럼 공식 파일이 이미지라 확정 못 한 수치는 넣지 않았습니다.</p>
-  <ul>
-    <li><a href="https://www.jasso.go.jp/ryugaku/eju/about/eju_guide/2027.html" target="_blank" rel="noopener">JASSO EJU 실시요항</a></li>
-    <li><a href="https://www.jasso.go.jp/ryugaku/eju/about/prearrival_admission.html" target="_blank" rel="noopener">JASSO 도일 전 입학허가 안내</a></li>
-    <li><a href="https://www.waseda.jp/fire/sils/en/applicants/admission/" target="_blank" rel="noopener">와세다 SILS AO</a></li>
-    <li><a href="https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/" target="_blank" rel="noopener">게이오 PEARL</a></li>
-    <li><a href="https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/" target="_blank" rel="noopener">ICU English Language Based Admissions</a></li>
-  </ul>
-</details>
+<footer><div class="in">EJU GUIDE · eju.sosiabroad.com · 공식 요강만 근거로 합니다</div></footer>
 
-<footer>EJU GUIDE · eju.sosiabroad.com</footer>
-</div>
-
-<script src="data.js?v=20261229b"></script>
-<script src="strategy.js?v=20261229b"></script>
+<script src="data.js?v=20261231a"></script>
+<script src="strategy.js?v=20261231a"></script>
 <script>
 // 본질만: 자격 + 강점 → 경로 + 대학 + 요강 링크
 const state = { who:'korea', field:'all', status:'all', when:'2028',
@@ -199,7 +228,7 @@ function render(){
       <p class="why">${top.why[0] || ''}</p>
       <p class="next">${top.next} <a href="${top.url}" target="_blank" rel="noopener">공식 자료</a></p>
       <ol class="rank">
-        ${routes.slice(1).map((r,i)=>`<li><span class="n">${i+2}</span><span class="name">${r.name}</span><span class="fit">적합도 ${r.score}</span></li>`).join('')}
+        ${routes.slice(1).map((r,i)=>`<li><div class="row"><span class="n">${i+2}</span><span class="name">${r.name}</span><span class="fit">적합도 ${r.score}</span></div><div class="bar"><i style="width:${Math.max(4,Math.min(100,r.score))}%"></i></div></li>`).join('')}
       </ol>`;
   }
 
@@ -237,7 +266,7 @@ function render(){
           <span class="uni-name">${u.nameKo}</span>
           <span class="badge ${u.status}">${STATUS_LABEL[u.status]}</span>
         </div>
-        ${u.status!=='ok' ? `<div class="uni-progs" style="color:#8a4a2b">${(u.eligNote[state.who]||'').split('。')[0].split('. ')[0]}.</div>` : ''}
+        ${u.status!=='ok' ? `<div class="uni-progs reason">${(u.eligNote[state.who]||'').split('。')[0].split('. ')[0]}.</div>` : ''}
         <div class="uni-progs">${u.programs.map(p=>p.faculty).join(' · ')}</div>
         <div class="uni-links"><a href="${u.source}" target="_blank" rel="noopener">공식 요강 (PDF)</a></div>
       </article>`).join('');
